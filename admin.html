@@ -3,237 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Название книги — Book*Book</title>
+<title>Админ панель — Book*Book</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="slider.css">
 <style>
-    .book-view-container {
-        max-width: 1000px;
-        margin: 0 auto;
-    }
-
-    .page-header {
+    /* ===== Admin panel specific styles ===== */
+    .stats {
         display: flex;
-        align-items: center;
-        gap: 15px;
-        margin-bottom: 40px;
+        gap: 30px;
+        margin-bottom: 30px;
     }
 
-    .back-btn {
-        width: 40px;
-        height: 40px;
-        background: #f5f5f8;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s;
-        border: none;
-        font-size: 1.2rem;
-    }
-
-    .back-btn:hover {
-        background: #e5e5ea;
-        transform: translateX(-3px);
-    }
-
-    .book-content {
-        background: white;
-        border-radius: 20px;
-        padding: 40px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
-
-    .book-wrapper {
-        display: flex;
-        gap: 40px;
-    }
-
-    .cover-section {
-        flex-shrink: 0;
-        width: 280px;
-    }
-
-    .cover-placeholder {
-        width: 100%;
-        height: 420px;
-        background: linear-gradient(135deg, #d946ef 0%, #a855f7 100%);
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-
-    .cover-placeholder img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: none;
-    }
-
-    .cover-placeholder.has-image img {
-        display: block;
-    }
-
-    .cover-placeholder.has-image .cover-text {
-        display: none;
-    }
-
-    .cover-text {
-        color: white;
-        font-size: 2rem;
-        font-weight: 600;
-        text-align: center;
-        line-height: 1.4;
-    }
-
-    .info-section {
+    .stat-card {
         flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+        background: #f5f5f8;
+        border: 2px solid #bfa7ff;
+        border-radius: 20px;
+        padding: 20px;
+        position: relative;
     }
 
-    .book-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 20px;
+    .stat-card h3 {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 15px;
     }
 
-    .book-info {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
+    .stat-number {
+        font-size: 48px;
+        font-weight: bold;
     }
 
-    .book-title-main {
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: #1f2937;
-        margin: 0;
+    .stat-number.red {
+        color: red;
     }
 
-    .book-author {
-        font-size: 1.2rem;
-        color: #6b7280;
-        font-weight: 500;
-    }
-
-    .archive-btn {
-        background: #1f2937;
-        color: white;
-        padding: 12px 24px;
-        border-radius: 12px;
-        border: none;
-        font-size: 0.95rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s;
-        white-space: nowrap;
-    }
-
-    .archive-btn:hover {
-        background: #111827;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(31, 41, 55, 0.3);
-    }
-
-    .book-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-top: 10px;
-    }
-
-    .meta-item {
-        font-size: 1rem;
-        color: #4b5563;
-    }
-
-    .meta-label {
-        font-weight: 600;
-        color: #1f2937;
-    }
-
-    .status-badges {
+    .stat-icons {
+        position: absolute;
+        top: 15px;
+        right: 15px;
         display: flex;
         gap: 10px;
-        margin-top: 15px;
-        flex-wrap: wrap;
     }
 
-    .status-badge {
-        padding: 10px 20px;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-
-    .badge-yellow {
-        background: #fbbf24;
-        color: #1f2937;
-    }
-
-    .badge-green {
-        background: #22c55e;
-        color: white;
-    }
-
-    .action-buttons {
+    .icon-btn {
+        width: 28px;
+        height: 28px;
+        background: #6a00ff;
+        border-radius: 6px;
         display: flex;
-        flex-direction: column;
-        gap: 20px;
-        margin-top: 40px;
-    }
-
-    .action-btn {
-        background: #1f2937;
+        align-items: center;
+        justify-content: center;
         color: white;
-        padding: 20px 48px;
-        border-radius: 16px;
-        border: none;
-        font-size: 1.2rem;
-        font-weight: 600;
+        font-size: 16px;
         cursor: pointer;
-        transition: all 0.3s;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-        min-width: 280px;
     }
 
-    .action-btn:hover {
-        background: #111827;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(31, 41, 55, 0.4);
+    .section-title {
+        font-size: 14px;
+        margin: 20px 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
-    @media (max-width: 768px) {
-        .book-wrapper {
+    .user-card {
+        background: #f5f5f8;
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ccc;
+    }
+
+    .user-text {
+        font-size: 14px;
+    }
+
+    .btn {
+        background: #333;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #111;
+    }
+
+    .book-list {
+        background: #f5f5f8;
+        border-radius: 20px;
+        padding: 20px;
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .book-item {
+        background: white;
+        border: 1px solid #d7cfff;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .book-left {
+        font-size: 14px;
+    }
+
+    .book-status {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        color: white;
+        font-size: 12px;
+    }
+
+    .badge.red {
+        background: red;
+    }
+
+    .badge.green {
+        background: green;
+    }
+
+    .action-icons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .circle-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #6a00ff;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .circle-btn:hover {
+        background: #4f46e5;
+    }
+
+    @media (max-width: 900px) {
+        .stats {
             flex-direction: column;
         }
 
-        .cover-section {
-            width: 100%;
-        }
-
-        .cover-placeholder {
-            height: 350px;
-        }
-
-        .book-header {
+        .user-card {
             flex-direction: column;
-        }
-
-        .book-title-main {
-            font-size: 1.5rem;
-        }
-
-        .action-btn {
-            width: 100%;
-            min-width: auto;
+            align-items: flex-start;
+            gap: 15px;
         }
     }
 </style>
@@ -258,58 +207,72 @@
             <div class="nav-item" onclick="location.href='search.html'">
                 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </div>
-            <div class="nav-item" onclick="location.href='archive.html'">
-                <svg viewBox="0 0 24 24"><path d="M21 7.5V19a2 2 0 01-2 2H5a2 2 0 01-2-2V7.5"/><path d="M3 7.5l9-5 9 5"/><path d="M7 12h10"/></svg>
+            <div class="nav-item active" onclick="location.href='admin.html'">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
         </nav>
     </aside>
 
     <main class="main">
-        <div class="book-view-container">
-            <!-- Header -->
-            <div class="page-header">
-                <button class="back-btn" onclick="location.href='profile.html'">←</button>
+        <!-- SLIDER -->
+        
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icons">
+                    <div class="icon-btn" onclick="location.href='add-book.html'">+</div>
+              
+                     <div class="icon-btn" onclick="location.href='redact.html'">⚙</div>
+                </div>
+                <h3>Всего книг</h3>
+                <div class="stat-number">4</div>
             </div>
+            <div class="stat-card">
+                <h3>Выдано</h3>
+                <div class="stat-number">2</div>
+            </div>
+            <div class="stat-card">
+                <h3>Просрочено</h3>
+                <div class="stat-number red">1</div>
+            </div>
+        </div>
 
-            <!-- Book Content -->
-            <div class="book-content">
-                <div class="book-wrapper">
-                    <!-- Cover -->
-                    <div class="cover-section">
-                        <div class="cover-placeholder" id="coverPlaceholder">
-                            <span class="cover-text">Обложка<br>КНИГИ</span>
-                            <img id="coverPreview" alt="Обложка книги">
-                        </div>
+        <!-- Users section -->
+        <div class="section-title">👤 Панель управления пользователями</div>
+
+        <div class="user-card">
+            <div class="user-info">
+                <div class="avatar"></div>
+                <div class="user-text">
+                    <strong>Nick Altman</strong><br>
+                    ID: 15843
+                </div>
+            </div>
+            <button class="btn">Выдать книгу</button>
+        </div>
+
+        <!-- Books list -->
+        <div class="book-list">
+            <div class="book-item">
+                <div class="book-left">Название книги, автор, жанр, 13675</div>
+                <div class="book-status">
+                    Просрочено на: 1 день
+                    <span class="badge red">срок истек</span>
+                    <div class="action-icons">
+                        <div class="circle-btn">⏱</div>
+                        <div class="circle-btn">↩</div>
                     </div>
-
-                    <!-- Info -->
-                    <div class="info-section">
-                        <div class="book-header">
-                            <div class="book-info">
-                                <h1 class="book-title-main">Название книги</h1>
-                                <div class="book-author">Автор</div>
-                            </div>
-                            <button class="archive-btn" onclick="addToArchive()">Добавить в архив</button>
-                        </div>
-
-                        <div class="book-meta">
-                            <div class="meta-item">
-                                <span class="meta-label">Жанр:</span> "сам жанр"
-                            </div>
-                            <div class="meta-item">
-                                <span class="meta-label">ISBN</span>
-                            </div>
-                        </div>
-
-                        <div class="status-badges">
-                            <span class="status-badge badge-yellow">Уже в аренде</span>
-                            <span class="status-badge badge-green">В СРОК<br>Осталось: 14 дней</span>
-                        </div>
-
-                        <div class="action-buttons">
-                            <button class="action-btn" onclick="readBook()">Читать</button>
-                            <a href="profile.html" class="action-btn">В профиль</a>
-                        </div>
+                </div>
+            </div>
+            <div class="book-item">
+                <div class="book-left">Название книги, автор, жанр, 69324</div>
+                <div class="book-status">
+                    Осталось: 14 дней
+                    <span class="badge green">в срок</span>
+                    <div class="action-icons">
+                        <div class="circle-btn">⏱</div>
+                        <div class="circle-btn">↩</div>
                     </div>
                 </div>
             </div>
@@ -333,16 +296,38 @@
         });
     }
 
-    // Add to archive
-    function addToArchive() {
-        alert('Книга добавлена в архив!');
+    // Slider
+    let slideIndex = 1;
+    let slideInterval;
+
+    function showSlide(n) {
+        const slides = document.getElementsByClassName("slide");
+        const dots = document.getElementsByClassName("dot");
+        if (n > slides.length) { slideIndex = 1 }
+        if (n < 1) { slideIndex = slides.length }
+        for (let i = 0; i < slides.length; i++) { slides[i].classList.remove("active"); }
+        for (let i = 0; i < dots.length; i++) { dots[i].classList.remove("active"); }
+        slides[slideIndex - 1].classList.add("active");
+        dots[slideIndex - 1].classList.add("active");
     }
 
-    // Read book
-    function readBook() {
-        alert('Открываем книгу для чтения...');
-        // window.location.href = 'read.html';
+    function moveSlide(n) {
+        showSlide(slideIndex += n);
+        resetInterval();
     }
+
+    function currentSlide(n) {
+        showSlide(slideIndex = n);
+        resetInterval();
+    }
+
+    function resetInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => { moveSlide(1); }, 5000);
+    }
+
+    slideInterval = setInterval(() => { moveSlide(1); }, 5000);
+    showSlide(slideIndex);
 </script>
 
 </body>
