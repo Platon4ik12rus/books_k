@@ -1,0 +1,82 @@
+<div class="slider-container">
+    <div class="slider">
+        <div class="slide active">
+            <div class="slide-content">
+                <h2>Добро пожаловать в Book*Book</h2>
+                <p>Лучшая онлайн-библиотека для чтения</p>
+                <button class="slide-btn">Начать чтение</button>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Тысячи книг в одном месте</h2>
+                <p>Найдите любую книгу по названию, автору или жанру</p>
+                <button class="slide-btn">Поиск книг</button>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Читайте где угодно</h2>
+                <p>Доступ с любого устройства в любое время</p>
+                <button class="slide-btn">Узнать больше</button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+    <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+    
+    <div class="slider-dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+</div>
+
+<script>
+    let slideIndex = 1;
+    let slideInterval;
+
+    function showSlide(n) {
+        const slides = document.getElementsByClassName("slide");
+        const dots = document.getElementsByClassName("dot");
+        
+        if (n > slides.length) { slideIndex = 1 }
+        if (n < 1) { slideIndex = slides.length }
+        
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+        for (let i = 0; i < dots.length; i++) {
+            dots[i].classList.remove("active");
+        }
+        
+        slides[slideIndex - 1].classList.add("active");
+        dots[slideIndex - 1].classList.add("active");
+    }
+
+    function moveSlide(n) {
+        showSlide(slideIndex += n);
+        resetInterval();
+    }
+
+    function currentSlide(n) {
+        showSlide(slideIndex = n);
+        resetInterval();
+    }
+
+    function resetInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+    }
+
+    // Auto slide
+    slideInterval = setInterval(() => {
+        moveSlide(1);
+    }, 5000);
+
+    // Initialize
+    showSlide(slideIndex);
+</script>

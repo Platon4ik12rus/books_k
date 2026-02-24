@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book*Book</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="slider.css">
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="profile-wrapper">
+      <div class="profile" id="profileBtn">👤</div>
+      <div class="profile-menu" id="profileMenu">
+        <button class="menu-btn" onclick="location.href='login.html'">Вход в аккаунт</button>
+        <button class="menu-btn" onclick="location.href='register.html'">Новая регистрация</button>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item active" onclick="location.href='index.html'">
+        <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </div>
+      <div class="nav-item" onclick="location.href='search.html'">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="nav-item" onclick="location.href='archive.html'">
+        <svg viewBox="0 0 24 24"><path d="M21 7.5V19a2 2 0 01-2 2H5a2 2 0 01-2-2V7.5"/><path d="M3 7.5l9-5 9 5"/><path d="M7 12h10"/></svg>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- СЛАЙДЕР (встроенный для надёжности) -->
+    
+
+    <!-- Поиск -->
+    <header>
+      <div class="search-box">
+        <input type="search" placeholder="Название, автор, жанр...">
+      </div>
+    </header>
+
+    <!-- Книги -->
+    <div class="books-grid">
+      <a href="obzor.html" class="book">
+        <div class="cover-placeholder">Обложка<br>книги</div>
+        <div class="book-title">Название книги</div>
+      </a>
+      <a href="obzor.html" class="book">
+        <div class="cover-placeholder">Обложка<br>книги</div>
+        <div class="book-title">Ещё одна книга</div>
+      </a>
+      <a href="obzor.html" class="book">
+        <div class="cover-placeholder">Обложка<br>книги</div>
+        <div class="book-title">Третья книга</div>
+      </a>
+      <a href="obzor.html" class="book">
+        <div class="cover-placeholder">Обложка<br>книги</div>
+        <div class="book-title">Четвёртая книга</div>
+      </a>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Sidebar
+  const profileBtn = document.getElementById('profileBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  if (profileBtn && profileMenu) {
+    profileBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      profileMenu.classList.toggle('show');
+    });
+    document.addEventListener('click', e => {
+      if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+        profileMenu.classList.remove('show');
+      }
+    });
+  }
+
+  // Slider (встроенный)
+  let slideIndex = 1;
+  let slideInterval;
+
+  function showSlide(n) {
+    const slides = document.getElementsByClassName("slide");
+    const dots = document.getElementsByClassName("dot");
+    if (n > slides.length) { slideIndex = 1 }
+    if (n < 1) { slideIndex = slides.length }
+    for (let i = 0; i < slides.length; i++) { slides[i].classList.remove("active"); }
+    for (let i = 0; i < dots.length; i++) { dots[i].classList.remove("active"); }
+    slides[slideIndex - 1].classList.add("active");
+    dots[slideIndex - 1].classList.add("active");
+  }
+
+  function moveSlide(n) {
+    showSlide(slideIndex += n);
+    resetInterval();
+  }
+
+  function currentSlide(n) {
+    showSlide(slideIndex = n);
+    resetInterval();
+  }
+
+  function resetInterval() {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(() => { moveSlide(1); }, 5000);
+  }
+
+  // Запуск
+  slideInterval = setInterval(() => { moveSlide(1); }, 5000);
+  showSlide(slideIndex);
+</script>
+
+</body>
+</html>

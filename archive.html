@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>book*book — Мой архив</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="slider.css">
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="profile-wrapper">
+      <div class="profile" id="profileBtn">👤</div>
+      <div class="profile-menu" id="profileMenu">
+        <button class="menu-btn" onclick="location.href='login.html'">Вход в аккаунт</button>
+        <button class="menu-btn" onclick="location.href='register.html'">Новая регистрация</button>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item" onclick="location.href='index.html'">
+        <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </div>
+      <div class="nav-item" onclick="location.href='search.html'">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="nav-item active" onclick="location.href='archive.html'">
+        <svg viewBox="0 0 24 24"><path d="M21 7.5V19a2 2 0 01-2 2H5a2 2 0 01-2-2V7.5"/><path d="M3 7.5l9-5 9 5"/><path d="M7 12h10"/></svg>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main archive-main">
+    <!-- СЛАЙДЕР -->
+    <div id="slider-container"></div>
+
+    <!-- Заголовок архива -->
+    <div class="archive-header">
+      <div class="archive-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="16" height="16" rx="3" stroke="#000" stroke-width="2"/>
+          <rect x="6" y="8" width="12" height="8" rx="2" stroke="#000" stroke-width="1.8"/>
+          <line x1="6" y1="12" x2="18" y2="12" stroke="#000" stroke-width="1.8"/>
+          <circle cx="12" cy="14" r="1.8" fill="#000"/>
+        </svg>
+      </div>
+      <h1 class="archive-title">Мой архив</h1>
+    </div>
+
+    <!-- Книги архива -->
+    <div class="books-container">
+      <div class="book-card">
+        <div class="book-card-info">
+          <h3>1984</h3>
+          <div class="book-meta">
+            Джордж Оруэлл<br>
+            Антиутопия, фантастика<br>
+            Взята: 15.01.2025
+          </div>
+        </div>
+        <div class="book-card-actions">
+          <button class="btn-view">Просмотр</button>
+          <button class="btn-delete">Удалить из архива</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-card-info">
+          <h3>Преступление и наказание</h3>
+          <div class="book-meta">
+            Фёдор Достоевский<br>
+            Классическая литература<br>
+            Взята: 10.01.2025
+          </div>
+        </div>
+        <div class="book-card-actions">
+          <button class="btn-view">Просмотр</button>
+          <button class="btn-delete">Удалить из архива</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Sidebar script
+  const profileBtn = document.getElementById('profileBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  if (profileBtn && profileMenu) {
+    profileBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      profileMenu.classList.toggle('show');
+    });
+    document.addEventListener('click', e => {
+      if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+        profileMenu.classList.remove('show');
+      }
+    });
+  }
+</script>
+
+<!-- ПОДКЛЮЧЕНИЕ СЛАЙДЕРА -->
+<script src="slider.js"></script>
+<script>
+  fetch('slider.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('slider-container').innerHTML = data;
+      showSlide(1);
+    });
+</script>
+
+</body>
+</html>
